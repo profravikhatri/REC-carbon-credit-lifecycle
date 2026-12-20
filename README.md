@@ -29,3 +29,14 @@ The Python model does **not** validate deployed Solidity, EVM atomicity, consens
 This repository does not claim plagiarism-free or AI-detector-free text. Scientific originality and citations require author review and source verification.
 
 **Signature caveat:** this pilot uses a marker to exercise a signature-required branch; it does not cryptographically validate signatures. Replace with real signature verification in Solidity/tests before security claims.
+
+## Solidity / EVM prototype (added; execution not yet verified)
+
+- `contracts/LinkedRECSystem.sol`: verifier-signed REC issuance, chain/contract/registry-bound claim digest, producer nonce replay protection, ownership transfer, retirement and linked credit minting in one transaction.
+- `BaselineIDOnly`: comparison baseline allowing credit minting after ID issuance without retirement coupling.
+- `AuctionOnlyModel`: comparison model recording auction settlement without retirement validation.
+- `CrossRegistryLinkedModel`: peer-registry retirement gate, expected registry-ID check and one-use claim guard.
+- `test/LinkedRECSystem.t.sol`: Foundry test cases for valid linked mint, replay, double retirement, wrong owner, invalid interval, peer registry retirement, and comparison-model behavior.
+- `foundry.toml`: Solidity 0.8.24 project configuration; `script/README.md`: reproducible build/test steps.
+
+Run `forge build` and `forge test -vv` from this directory. Foundry/solc were not available in the authoring environment, so this repository addition is **not yet compiler-verified or test-passed**. Archive test output and compiler/tool versions before reporting EVM results. The signature is an ECDSA verifier attestation, not a direct meter truth proof; credit conversion, verifier governance, revocation, bridge/peer trust, production access control, and independent audit remain research assumptions / future work. Cross-registry tests use a mock peer, not a live bridge or second chain.
